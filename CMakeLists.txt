@@ -38,7 +38,7 @@ pico_sdk_init()
 add_executable(geigerng-pico geigerng-pico.c )
 
 pico_set_program_name(geigerng-pico "geigerng-pico")
-pico_set_program_version(geigerng-pico "0.1")
+pico_set_program_version(geigerng-pico "0.2")
 
 # Modify the below lines to enable/disable output over UART/USB
 pico_enable_stdio_uart(geigerng-pico 0)
@@ -46,7 +46,10 @@ pico_enable_stdio_usb(geigerng-pico 1)
 
 # Add the standard library to the build
 target_link_libraries(geigerng-pico
-        pico_stdlib)
+        pico_stdlib
+        pico_util
+        hardware_pwm
+        hardware_timer)
 
 # Add the standard include files to the build
 target_include_directories(geigerng-pico PRIVATE
